@@ -2,98 +2,372 @@
 title: 作品集
 hide:
   - navigation
-  - toc
 ---
 
 <style>
-  .pf-hero { text-align:center; margin:.6rem 0 1.4rem; }
-  .pf-hero h1 { font-size:2.4rem; font-weight:800; margin:0; letter-spacing:1px; }
-  .pf-hero p { font-size:1.05rem; margin:.7rem 0 0; color:var(--md-default-fg-color--light); }
-  .pf-grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
-  .pf-card {
-    display:block; padding:1.1rem 1.2rem; border-radius:14px;
-    background:var(--md-code-bg-color);
-    border:1px solid var(--md-default-fg-color--lightest);
-    color:var(--md-default-fg-color); text-decoration:none;
-    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  @media (min-width:75em) {
+    .md-main__inner > .md-sidebar--secondary {
+      order:-1;
+      margin-left:0;
+      margin-right:1.4rem;
+    }
+    .md-main__inner > .md-content { order:0; }
   }
-  .pf-card:hover {
-    transform:translateY(-3px);
-    border-color:var(--md-typeset-a-color);
-    box-shadow:0 8px 22px rgba(0,0,0,.12);
+  .md-content__inner > h2 {
+    margin-top:2.8rem;
+    padding-top:1.2rem;
+    border-top:1px solid var(--md-default-fg-color--lightest);
+    scroll-margin-top:5rem;
   }
-  .pf-card h3 { margin:0 0 .3rem; font-size:1.06rem; color:var(--md-primary-fg-color); }
-  .pf-card p { margin:.2rem 0 .6rem; font-size:.88rem; color:var(--md-default-fg-color--light); line-height:1.65; }
-  .pf-tags { display:flex; flex-wrap:wrap; gap:.35rem; }
-  .pf-tag {
-    font-size:.72rem; padding:.12rem .5rem; border-radius:20px;
-    background:var(--md-default-bg-color);
-    border:1px solid var(--md-default-fg-color--lightest);
-    color:var(--md-default-fg-color--light);
-  }
-  @media (min-width:900px) {
-    .pf-grid { grid-template-columns:repeat(2,1fr); }
-  }
-  .pf-foot { margin-top:2.4rem; text-align:center; color:var(--md-default-fg-color--light); font-size:.9rem; }
-  .pf-foot a { margin:0 .5rem; }
 </style>
 
-<div class="pf-hero">
-  <h1>作品集</h1>
-  <p>嵌入式软硬件 · 从原理图、PCB 到固件与上位机</p>
-</div>
+# 作品集
 
-<div class="pf-grid">
-  <a class="pf-card" href="FOC控制板/">
-    <h3>STM32G431 FOC 六层控制板</h3>
-    <p>双路 FOC 控制板：六层 PCB、FD6288 栅极驱动、RS624 电流采样，固件实现 SVPWM / V/f 调制并通过 UART DMA 上传波形。</p>
-    <div class="pf-tags">
-      <span class="pf-tag">STM32G431</span>
-      <span class="pf-tag">FOC / SVPWM</span>
-      <span class="pf-tag">六层 PCB</span>
-      <span class="pf-tag">C</span>
-    </div>
-  </a>
+嵌入式软硬件 · 从原理图、PCB 到固件与上位机。左侧目录可快速跳转到四个作品及其各个章节。
 
-  <a class="pf-card" href="STM32两轮平衡车/">
-    <h3>STM32 两轮平衡车</h3>
-    <p>100 Hz 控制环，MPU6500 + 双路编码器 + TB6612，角度/速度/转向三环 PID，含状态机保护与 Python 串口可视化上位机。</p>
-    <div class="pf-tags">
-      <span class="pf-tag">STM32F103</span>
-      <span class="pf-tag">PID</span>
-      <span class="pf-tag">互补滤波</span>
-      <span class="pf-tag">状态机</span>
-    </div>
-  </a>
+## STM32G431 FOC 六层控制板 {#project-foc}
 
-  <a class="pf-card" href="STM32F407最小系统板/">
-    <h3>STM32F407 最小系统板</h3>
-    <p>四层板从原理图到焊接点亮，打通 Keil / ARM-GCC 双工具链与 SWD 调试，配套串口环形缓冲区与 Python 上位机。</p>
-    <div class="pf-tags">
-      <span class="pf-tag">STM32F407</span>
-      <span class="pf-tag">四层 PCB</span>
-      <span class="pf-tag">OpenOCD</span>
-      <span class="pf-tag">Python</span>
-    </div>
-  </a>
+> 双路 FOC 控制板：从原理图、六层 PCB 到 SVPWM 固件与上位机波形联调，完整走通一条电机控制硬件链路。
 
-  <a class="pf-card" href="ROS2移动机器人/">
-    <h3>ROS 2 移动机器人底盘</h3>
-    <p>树莓派 5 + ROS 2 Humble 接入 Orbbec 深度相机与 DRV8323 无刷底盘，完成建图导航验证，梳理 25 个功能包并输出 15 页文档。</p>
-    <div class="pf-tags">
-      <span class="pf-tag">ROS 2 Humble</span>
-      <span class="pf-tag">树莓派 5</span>
-      <span class="pf-tag">DRV8323</span>
-      <span class="pf-tag">Linux</span>
-    </div>
-  </a>
-</div>
+!!! note "项目状态"
+    硬件已完成原理图、PCB 与上电调试，固件实现 **V/f 开环电压调制 + SVPWM**，尚未完成电流闭环。本文按实际完成度记录，不夸大闭环效果。
 
-<div class="pf-foot">
-  <p>项目图片与演示视频持续补充中。</p>
-  <p>
-    <a href="https://github.com/Fay-Liang" target="_blank">GitHub</a> ·
-    <a href="/邮箱">邮箱</a> ·
-    <a href="/关于">关于我</a>
-  </p>
-</div>
+### 1. 项目概述
+
+本项目是一块基于 **STM32G431RBT6** 的双路 FOC 控制板，目标是把“电机控制板”从原理图、PCB、焊接调试到固件生成三相调制波形的完整流程走一遍。
+
+板卡集成双路 **FD6288 栅极驱动**、三相 MOSFET 逆变桥、**RS624 电流采样**、CAN 通信与多路电源电路，PCB 为 **六层板**，在布局阶段完成了叠层规划与关键走线的阻抗控制。
+
+| 项目 | 内容 |
+| --- | --- |
+| 主控 | STM32G431RBT6（Cortex-M4，带高级定时器） |
+| 栅极驱动 | FD6288 ×2（双路） |
+| 功率级 | 三相 MOSFET 逆变桥 |
+| 电流采样 | RS624 |
+| 通信 | CAN、UART |
+| PCB | 六层板，含叠层与阻抗规划 |
+| 开发环境 | Keil MDK、VOFA+ |
+
+### 2. 硬件设计
+
+#### 2.1 系统框图
+
+```mermaid
+flowchart TB
+    MCU[STM32G431RBT6] --> PWM[TIM1 三路互补 PWM]
+    PWM --> DRV[FD6288 栅极驱动]
+    DRV --> MOS[三相 MOSFET 逆变桥]
+    MOS --> MOTOR[无刷电机]
+    MOTOR --> SENSE[RS624 电流采样]
+    SENSE --> ADC[ADC 采样]
+    ADC --> MCU
+    MCU --> CAN[CAN 收发]
+    MCU --> UART[UART DMA]
+    UART --> PC[VOFA+ 上位机]
+```
+
+#### 2.2 六层板设计要点
+
+- **叠层规划**：六层板为 PWM、采样与电源提供独立的走线和参考平面。
+- **阻抗控制**：对关键走线做阻抗匹配，降低开关噪声对采样通道的影响。
+- **功率与弱电共存**：板上同时存在三相功率回路、栅极驱动和毫伏级电流采样，Layout 需要同时照顾功率回路长度与采样回路的干净程度。
+
+### 3. 控制算法与固件
+
+#### 3.1 三相调制链路
+
+固件中的调制链路为：
+
+1. 由 V/f 速度控制根据目标频率计算电角度；
+2. 对电压矢量做 **反 Park / 反 Clarke 变换**；
+3. 注入**零序分量**，提高母线电压利用率；
+4. 计算 **SVPWM 占空比**，写入 TIM1 三路互补 PWM 比较寄存器；
+5. 由定时中断驱动控制状态机，按固定周期更新电角度与占空比。
+
+!!! warning "边界说明"
+    当前实现为 **V/f 开环**：电角度由给定频率积分得到，没有编码器/无感观测器反馈，也没有电流环。后续计划再补电流采样闭环。
+
+#### 3.2 定时器与 DMA
+
+- **TIM1** 输出三路互补 PWM，带死区配置，驱动 FD6288。
+- 定时中断中推进控制状态机与电角度。
+- **UART DMA** 将转速、电角度、三相调制波形打包上传到 VOFA+，用于观察波形与定位时序问题。
+
+```c
+/* 伪代码：定时中断中的调制更新 */
+void TIM1_UP_IRQHandler(void) {
+    angle += step;                 /* V/f：由频率积分电角度 */
+    park_clarke_inverse(angle, vq, vd, &valpha, &vbeta);
+    svpwm_calc(valpha, vbeta, &duty_a, &duty_b, &duty_c);
+    set_pwm(TIM1, duty_a, duty_b, duty_c);
+}
+```
+
+### 4. 调试与验证
+
+- **上电顺序**：先测各路电源轨，再上驱动，最后接电机，降低炸管风险。
+- **PWM 验证**：用示波器看三路互补波形、死区时间与占空比变化。
+- **相电压观察**：通过 VOFA+ 上传三相调制波形，检查马鞍波与零序注入是否正常。
+- **问题定位**：配合 Keil 在线调试，检查定时器计数、比较值与中断周期是否一致。
+
+### 5. 技术栈
+
+`STM32G431` · `C` · `SVPWM` · `FOC` · `六层 PCB` · `Altium Designer` · `TIM1 互补 PWM` · `UART DMA` · `VOFA+` · `Keil`
+
+### 6. 复盘与后续
+
+- 六层板能上电并跑通调制，关键是把电源、驱动、采样分开考虑，而不是一味追求走线好看。
+- 目前只做到开环调制，可继续完善的方向：
+    - 接入 RS624 采样做电流环；
+    - 加入过流、过压、堵转保护；
+    - 用编码器或无感观测器替代 V/f 开环角度。
+
+### 7. 资料与链接
+
+- 原理图 / PCB 工程：待补充
+- 演示视频：待补充
+- 代码仓库：待补充
+
+## STM32 两轮平衡车 {#project-balance}
+
+> 100 Hz 控制环 + MPU6500 + 双编码器 + TB6612：从姿态融合、三环 PID 到状态机与 Python 上位机，独立完成一辆能站、能跑、能自动起立的平衡车。
+
+### 1. 项目概述
+
+基于 **STM32F103VET6** 的两轮自平衡小车。控制环跑在 **100 Hz** 定时中断里，融合 **MPU6500** 姿态数据与**双路编码器**轮速，通过 **TB6612** 驱动两个直流电机，搭建角度、速度、转向三环控制框架。
+
+除了“能平衡”，项目还加入了陀螺零偏校准、倾倒停机、自动起立与紧急停止，并用状态机管理 `IDLE`、`RUN`、`FALLEN`、`STANDUP` 四种工况。
+
+| 项目 | 内容 |
+| --- | --- |
+| 主控 | STM32F103VET6 |
+| 姿态 | MPU6500（六轴 IMU） |
+| 轮速 | 双路编码器 |
+| 电机驱动 | TB6612 |
+| 控制频率 | 100 Hz |
+| 人机交互 | OLED、按键、USART1 |
+| 上位机 | Python 串口可视化 |
+
+### 2. 控制架构
+
+```mermaid
+flowchart LR
+    IMU[MPU6500 姿态] --> FILTER[互补滤波]
+    ENC[双路编码器] --> SPEED[轮速计算]
+    FILTER --> PID[三环 PID]
+    SPEED --> PID
+    PID --> DRV[TB6612]
+    DRV --> M[左右电机]
+    M --> ENC
+    PID --> UART[USART1 遥测]
+    UART --> PC[Python 上位机]
+```
+
+#### 2.1 三环控制
+
+- **角度环**：维持车身直立，是平衡车的核心环；
+- **速度环**：根据编码器轮速控制前进/后退速度；
+- **转向环**：根据目标转向量控制左右轮差速。
+
+三环输出共同参与 TB6612 的 PWM 与方向控制。
+
+#### 2.2 姿态融合
+
+MPU6500 提供加速度与角速度。使用**互补滤波**融合两者：
+
+- 加速度计低频可信，用于修正长期漂移；
+- 陀螺仪高频可信，用于快速响应；
+- 上电时做**陀螺零偏校准**，减少静态漂移。
+
+```c
+/* 伪代码：互补滤波，alpha 按实际调试确定 */
+float angle = alpha * (angle + gyro_rate * dt) + (1 - alpha) * acc_angle;
+```
+
+### 3. 状态机与保护
+
+| 状态 | 含义 | 进入条件 / 动作 |
+| --- | --- | --- |
+| `IDLE` | 待机 | 上电初始化完成，电机不输出 |
+| `RUN` | 正常运行 | 车身姿态在可控范围内 |
+| `FALLEN` | 倾倒 | 倾角超过阈值，立即停机 |
+| `STANDUP` | 自动起立 | 从倾倒状态尝试重新扶正 |
+
+保护措施：
+
+- **倾倒停机**：倾角超限立即关闭电机输出；
+- **自动起立**：在安全前提下给一个短时力矩把车身扶正；
+- **紧急停止**：按键触发，立即切断电机输出。
+
+### 4. 调试与可视化
+
+- **OLED**：显示姿态角、轮速、控制输出与当前状态；
+- **按键**：切换状态、启停、参数微调；
+- **USART1**：按固定格式上报姿态、轮速、PID 输出；
+- **Python 上位机**：串口解析并实时绘图，用于观察波形、整定 PID 参数、定位异常。
+
+### 5. 技术栈
+
+`STM32F103VET6` · `C` · `MPU6500` · `双路编码器` · `TB6612` · `互补滤波` · `PID` · `状态机` · `OLED` · `USART1` · `Python`
+
+### 6. 复盘
+
+- 平衡车最难的不是“站起来”，而是**站起来之后还能稳**：机械重心、传感器安装角度、PID 参数三者必须一起调。
+- 把控制环固定在 100 Hz，并用上位机看实时曲线，比盲调参数效率高得多。
+- 状态机让保护逻辑变得清晰：什么时候该停、什么时候能起立，一目了然。
+- 可继续完善的方向：无线遥控、电池电量监测，以及用 FreeRTOS 重构任务调度。
+
+### 7. 资料与链接
+
+- 原理图 / 代码：待补充
+- 演示视频：待补充
+- 代码仓库：待补充
+
+## STM32F407 最小系统板 {#project-f407}
+
+> 一块自己画、自己焊、自己点亮的四层板：从原理图、PCB、焊接调试到串口上位机，完整走通 STM32 最小系统。
+
+### 1. 项目概述
+
+基于 **STM32F407** 的最小系统板，包含主控、晶振、复位、BOOT、电源、SWD 下载口与基础外设接口。项目重点不是“画一块板”，而是把 **原理图 → 四层 PCB → 焊接 → 上电 → 下载 → 外设点亮 → 上位机通信** 整条链路独立走完。
+
+| 项目 | 内容 |
+| --- | --- |
+| 主控 | STM32F407 |
+| PCB | 四层板 |
+| 下载调试 | SWD（ST-Link + OpenOCD） |
+| 工具链 | Keil、ARM-GCC、CMake、OpenOCD |
+| 上位机 | Python 串口工具 |
+
+### 2. 硬件设计
+
+- **最小系统**：电源、复位、晶振、BOOT 配置、SWD 接口。
+- **四层板**：布局时重点处理电源与地平面，保证关键信号有稳定的参考。
+- **焊接**：独立完成贴片与插件焊接，上电前先检查电源轨与短路。
+
+### 3. 工具链与调试
+
+#### 3.1 两套编译链路
+
+| 链路 | 用途 |
+| --- | --- |
+| Keil MDK | 日常开发、在线调试 |
+| ARM-GCC + CMake + OpenOCD | 命令行构建与开源工具链验证 |
+
+用 OpenOCD 通过 **SWD** 完成下载与调试，配合芯片手册核对寄存器配置。
+
+#### 3.2 上电调试顺序
+
+1. 目视检查焊接，重点看电源芯片与 MCU 引脚是否连锡；
+2. 万用表测 3.3V / 5V 电源轨与短路；
+3. 接 ST-Link，确认能识别芯片 ID；
+4. 下载点灯程序，验证时钟与 GPIO；
+5. 逐个验证 UART、I2C、SPI 等外设。
+
+### 4. 通信与上位机
+
+- 在 MCU 侧实现 **串口环形缓冲区**，避免中断收发丢数据；
+- 设计简单的**指令解析框架**，上位机发指令、MCU 回数据；
+- 用 **Python** 做串口数据采集与可视化，方便观察外设输出。
+
+```text
+上位机 (Python)  ──UART──>  环形缓冲区  ──>  指令解析  ──>  外设动作
+       ↑                                                        │
+       └──────────────────  数据上报  <──────────────────────────┘
+```
+
+### 5. 技术栈
+
+`STM32F407` · `C` · `四层 PCB` · `Altium Designer` · `Keil` · `ARM-GCC` · `CMake` · `OpenOCD` · `SWD` · `UART` · `Python`
+
+### 6. 复盘
+
+- 四层板比两层板多出来的不是“层数”，而是电源和地的可控性。
+- 两套工具链都跑通后，换电脑、换系统不再被 Keil 绑死。
+- 环形缓冲区是嵌入式串口通信的基本功，与 FOC 项目中 UART DMA 上报的思路一致。
+
+### 7. 资料与链接
+
+- 原理图 / PCB 工程：待补充
+- 演示视频：待补充
+- 代码仓库：待补充
+
+## ROS 2 移动机器人底盘 {#project-ros2}
+
+> 在树莓派 5 + ROS 2 Humble 上接入深度相机与无刷电机底盘，完成建图、导航验证，并梳理 25 个 ROS 功能包的调用链路。
+
+### 1. 项目概述
+
+本项目是移动机器人底盘的核心硬件与嵌入式部分：以 **树莓派 5 + ROS 2 Humble** 为上位平台，接入 **Orbbec 深度相机**，配合 **DRV8323 无刷电机驱动** 与 **MPU6050** 姿态采集，完成底盘运动控制与建图、导航验证。
+
+除了把车跑起来，项目还做了一件容易被忽略的事：把 25 个 ROS 功能包的节点、话题、服务与 launch 启动链路完整梳理成 15 页技术文档，记录依赖关系和接口问题。
+
+| 项目 | 内容 |
+| --- | --- |
+| 上位机 | 树莓派 5 |
+| 系统 | Ubuntu + ROS 2 Humble |
+| 感知 | Orbbec 深度相机 |
+| 电机驱动 | DRV8323（无刷电机） |
+| 姿态 | MPU6050 |
+| 文档 | 25 个功能包梳理，15 页技术文档 |
+
+### 2. 系统组成
+
+```mermaid
+flowchart TB
+    subgraph 上位机[树莓派 5 · ROS 2 Humble]
+        NAV[建图 / 导航]
+        CAM[深度相机驱动]
+        BASE[底盘控制节点]
+    end
+    CAM --> ORB[Orbbec 深度相机]
+    BASE --> DRV[DRV8323 无刷电机驱动]
+    DRV --> M1[左轮电机]
+    DRV --> M2[右轮电机]
+    IMU[MPU6050] --> BASE
+```
+
+#### 2.1 平台接入
+
+- 在树莓派 5 上部署 Ubuntu + ROS 2 Humble；
+- 接入 Orbbec 深度相机，跑通驱动与点云/图像话题；
+- 完成建图与导航功能验证。
+
+#### 2.2 运动控制
+
+- 使用 DRV8323 驱动无刷电机；
+- MPU6050 采集姿态数据，参与底盘运动控制与软硬件联调。
+
+### 3. 系统梳理
+
+ROS 2 项目最容易出问题的地方不是算法，而是“谁发布、谁订阅、谁先启动”。为此我逐个功能包梳理了：
+
+- **节点**：每个包启动哪些节点，节点之间如何通信；
+- **话题 / 服务**：消息类型、发布频率、坐标系约定；
+- **launch 链路**：启动顺序、参数文件、依赖关系；
+- **接口问题**：版本不匹配、话题名不一致、TF 缺失等。
+
+最终形成 15 页技术文档，作为后续调试和交接的依据。
+
+### 4. 调试思路
+
+- **相机无数据**：先确认驱动包版本与相机型号匹配，再看对应 topic 是否有消息；
+- **底盘不动**：从 cmd_vel 话题 → 底盘节点 → DRV8323 使能信号逐段排查；
+- **建图漂移**：检查 IMU 数据与 TF 树，确认里程计与深度数据的时间同步；
+- **启动顺序**：用 launch 文件固定依赖，减少手动起节点的遗漏。
+
+### 5. 技术栈
+
+`ROS 2 Humble` · `树莓派 5` · `Ubuntu / Linux` · `Orbbec 深度相机` · `DRV8323` · `MPU6050` · `Python / C++` · `RViz`
+
+### 6. 复盘
+
+- 机器人项目里，**系统集成能力**和算法同样重要：能把 25 个包的关系讲清楚，比多调一个参数更有价值。
+- 文档不是额外工作，而是调试工具；接口问题记录得越早，后面踩坑越少。
+- 可继续完善的方向：补充底盘 URDF 与 TF 标定，完善导航参数，做更长距离的闭环测试。
+
+### 7. 资料与链接
+
+- 技术文档：待补充
+- 演示视频：待补充
+- 代码仓库：待补充
