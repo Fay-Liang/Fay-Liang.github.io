@@ -6,29 +6,9 @@ hide:
 ---
 
 <style>
-  .pf-hero { text-align:center; margin:1.2rem 0 2rem; }
+  .pf-hero { text-align:center; margin:.6rem 0 1.4rem; }
   .pf-hero h1 { font-size:2.4rem; font-weight:800; margin:0; letter-spacing:1px; }
   .pf-hero p { font-size:1.05rem; margin:.7rem 0 0; color:var(--md-default-fg-color--light); }
-  .pf-intro {
-    background: var(--md-code-bg-color);
-    border-radius:14px;
-    padding:1.2rem 1.4rem;
-    margin-bottom:2rem;
-    line-height:1.8;
-  }
-  .pf-stats {
-    display:grid; gap:.9rem;
-    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-    margin-bottom:2rem;
-  }
-  .pf-stat {
-    background:var(--md-code-bg-color);
-    border-radius:12px;
-    padding:1rem 1.1rem;
-    border:1px solid var(--md-default-fg-color--lightest);
-  }
-  .pf-stat b { display:block; font-size:1.35rem; color:var(--md-primary-fg-color); line-height:1.3; }
-  .pf-stat span { font-size:.82rem; color:var(--md-default-fg-color--light); }
   .pf-grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
   .pf-card {
     display:block; padding:1.1rem 1.2rem; border-radius:14px;
@@ -61,18 +41,6 @@ hide:
 <div class="pf-hero">
   <h1>作品集</h1>
   <p>嵌入式软硬件 · 从原理图、PCB 到固件与上位机</p>
-</div>
-
-<div class="pf-intro">
-  这里收录了 4 个完整的嵌入式项目，覆盖 <strong>电机控制、PCB 设计、MCU 固件、上位机与 ROS 2 系统集成</strong>。
-  每个项目都独立走完了“设计 → 焊接 → 调试 → 验证”的链路，详情页记录了硬件方案、控制算法、调试过程与可复现的资料。
-</div>
-
-<div class="pf-stats">
-  <div class="pf-stat"><b>4</b><span>个完整软硬件项目</span></div>
-  <div class="pf-stat"><b>6 层</b><span>最高 PCB 层数</span></div>
-  <div class="pf-stat"><b>100 Hz</b><span>平衡车控制环频率</span></div>
-  <div class="pf-stat"><b>25</b><span>梳理的 ROS 2 功能包</span></div>
 </div>
 
 <div class="pf-grid">
